@@ -311,3 +311,27 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+.live-card {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+}
+.live-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.live-heading h2 { margin: 0; font-size: 18px; }
+.live-status { padding: 5px 10px; border-radius: 999px; background: #f0efeb; color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.live-status.is-live { background: #f9eded; color: var(--red); }
+.live-meta { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.scoreboard { display: grid; gap: 10px; margin: 22px 0 6px; }
+.score-team { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 17px; font-weight: 700; }
+.score-team strong { min-width: 52px; padding: 8px 0; border-radius: 8px; background: var(--paper); color: var(--red); font-size: 30px; text-align: center; }
+.live-period { margin: 10px 0 0; color: var(--muted); font-size: 13px; font-weight: 700; }
+.live-subtitle { margin: 24px 0 4px; font-size: 15px; }
+.live-events { margin: 0; padding: 0; list-style: none; }
+.live-events li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.live-minute { color: var(--red); font-weight: 700; }
+.live-empty { color: var(--muted); }
+.live-note, .live-updated { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.live-updated { margin-top: 4px; }
+@media (max-width: 520px) { .live-card { padding: 19px 15px; } .score-team { font-size: 15px; } }

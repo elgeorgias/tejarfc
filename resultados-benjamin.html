@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f2">
+    <meta name="description" content="Resultado en directo y goleadores del equipo Benjamín de E.F. Tejar.">
+    <title>E.F. Tejar — Resultados Benjamín</title>
+    <link rel="icon" href="assets/escudo.jpeg" type="image/jpeg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="page">
+      <header class="club-header">
+        <img class="crest" src="assets/escudo.jpeg" alt="Escudo de El Tejar Somontes" width="220" height="220">
+        <h1>Resultados Benjamín</h1>
+        <p>Benjamín · E.F. Tejar · 2026</p>
+        <a class="home-link" href="index.html">← Elegir otro equipo</a>
+      </header>
+
+      <section class="live-card" aria-labelledby="live-title">
+        <div class="live-heading">
+          <h2 id="live-title">En directo</h2>
+          <span class="live-status" id="estado">Cargando…</span>
+        </div>
+        <p class="live-meta" id="meta"></p>
+        <div class="scoreboard">
+          <div class="score-team"><span id="local">E.F. TEJAR</span><strong id="goles-local">–</strong></div>
+          <div class="score-team"><span id="visitante">Rival</span><strong id="goles-visitante">–</strong></div>
+        </div>
+        <p class="live-period" id="periodo"></p>
+        <h3 class="live-subtitle">Goles</h3>
+        <ol class="live-events" id="goles"></ol>
+        <p class="live-note" id="nota">Esta página se actualiza sola cada 30 segundos durante el partido.</p>
+        <p class="live-updated" id="actualizado"></p>
+      </section>
+
+      <footer class="page-footer">E.F. Tejar · Somontes</footer>
+    </main>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      function pintar(d) {
+        $("estado").textContent = d.estado || "Sin partido en directo";
+        $("estado").classList.toggle("is-live", d.estado === "En juego");
+        $("meta").textContent = [d.jornada, d.fecha, d.campo].filter(Boolean).join(" · ");
+        $("local").textContent = d.local || "E.F. TEJAR";
+        $("visitante").textContent = d.visitante || "Rival";
+        $("goles-local").textContent = d.golesLocal ?? "–";
+        $("goles-visitante").textContent = d.golesVisitante ?? "–";
+        $("periodo").textContent = d.periodo || "";
+        const lista = $("goles");
+        lista.innerHTML = "";
+        (d.goles || []).forEach((g) => {
+          const li = document.createElement("li");
+          const min = document.createElement("span");
+          min.className = "live-minute";
+          min.textContent = g.minuto ? g.minuto + "'" : "—";
+          const txt = document.createElement("span");
+          txt.textContent = g.texto || "";
+          const marcador = document.createElement("strong");
+          marcador.textContent = g.marcador || "";
+          li.append(min, txt, marcador);
+          lista.appendChild(li);
+        });
+        if (!(d.goles || []).length) {
+          const li = document.createElement("li");
+          li.className = "live-empty";
+          li.textContent = "Todavía no hay goles registrados.";
+          lista.appendChild(li);
+        }
+        if (d.nota) $("nota").textContent = d.nota;
+        $("actualizado").textContent = d.actualizado ? "Última actualización: " + d.actualizado : "";
+      }
+      async function cargar() {
+        try {
+          const r = await fetch("resultado-benjamin.json?t=" + Date.now(), { cache: "no-store" });
+          if (!r.ok) throw new Error(r.status);
+          pintar(await r.json());
+        } catch (e) {
+          $("estado").textContent = "Sin conexión con el marcador";
+        }
+      }
+      cargar();
+      setInterval(cargar, 30000);
+    </script>
+  </body>
+</html>
