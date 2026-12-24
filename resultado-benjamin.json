@@ -1,14 +1,30 @@
 {
-  "estado": "Sin partido en directo",
-  "jornada": "",
-  "fecha": "",
-  "campo": "",
+  "estado": "En juego",
+  "jornada": "SIMULACIÓN · Jornada 5",
+  "fecha": "19 dic 2026 · 09:50",
+  "campo": "Campo 1 Gallur",
   "local": "E.F. TEJAR",
-  "visitante": "Rival",
-  "golesLocal": null,
-  "golesVisitante": null,
-  "periodo": "",
-  "goles": [],
-  "nota": "Esta página se actualiza sola cada 30 segundos durante el partido.",
-  "actualizado": ""
+  "visitante": "CLUB DEPORTIVO CUATRO VIENTOS",
+  "golesLocal": 2,
+  "golesVisitante": 1,
+  "periodo": "Segunda parte",
+  "goles": [
+    {
+      "minuto": 12,
+      "texto": "Gol de Leo Ruano (24)",
+      "marcador": "1-0"
+    },
+    {
+      "minuto": 21,
+      "texto": "Gol del Cuatro Vientos",
+      "marcador": "1-1"
+    },
+    {
+      "minuto": 34,
+      "texto": "Gol de Leo Ruano (24)",
+      "marcador": "2-1"
+    }
+  ],
+  "nota": "SIMULACIÓN de prueba: así se verá el marcador en directo. Se actualiza solo cada 30 segundos.",
+  "actualizado": "24 dic 2026, 20:05"
 }
