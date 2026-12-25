@@ -39,6 +39,15 @@
         <h2 id="hist-title" style="margin:0 0 4px;font-size:18px">Resultados anteriores</h2>
         <ol class="live-events" id="historial"></ol>
       </section>
+      <section class="live-card" style="margin-top:12px" aria-labelledby="clas-title">
+        <h2 id="clas-title" style="margin:0 0 4px;font-size:18px">Clasificación · Benjamín Latina G1</h2>
+        <ol class="live-events" id="clasificacion"></ol>
+        <p class="live-note" id="fuente"></p>
+      </section>
+      <section class="live-card" style="margin-top:12px" aria-labelledby="prox-title">
+        <h2 id="prox-title" style="margin:0 0 4px;font-size:18px">Próximos partidos</h2>
+        <ol class="live-events" id="proximos"></ol>
+      </section>
       <footer class="page-footer">E.F. Tejar · Somontes</footer>
     </main>
     <script>
@@ -80,6 +89,24 @@
           const t = document.createElement("span"); t.textContent = m.local + " — " + m.visitante + (m.fecha ? " · " + m.fecha : "");
           const s = document.createElement("strong"); s.textContent = (m.golesLocal ?? "–") + "-" + (m.golesVisitante ?? "–");
           li.append(j, t, s); hist.appendChild(li);
+        });
+        const clas = $("clasificacion"); clas.innerHTML = "";
+        (d.clasificacion || []).forEach((t) => {
+          const li = document.createElement("li");
+          if (t.tejar) li.style.fontWeight = "700";
+          const p = document.createElement("span"); p.className = "live-minute"; p.textContent = t.posicion + "º";
+          const n = document.createElement("span"); n.textContent = t.equipo + " · " + t.jugados + " PJ · " + t.gf + "-" + t.gc;
+          const pts = document.createElement("strong"); pts.textContent = t.puntos + " pts";
+          li.append(p, n, pts); clas.appendChild(li);
+        });
+        if (d.fuente) $("fuente").textContent = d.fuente;
+        const prox = $("proximos"); prox.innerHTML = "";
+        (d.proximos || []).forEach((m) => {
+          const li = document.createElement("li");
+          const j = document.createElement("span"); j.className = "live-minute"; j.textContent = (m.jornada || "").replace("Jornada ", "J");
+          const t = document.createElement("span"); t.textContent = m.local + " — " + m.visitante;
+          const f = document.createElement("strong"); f.textContent = m.fecha + (m.hora ? " · " + m.hora : "");
+          li.append(j, t, f); prox.appendChild(li);
         });
         if (d.nota) $("nota").textContent = d.nota;
         $("actualizado").textContent = d.actualizado ? "Última actualización: " + d.actualizado : "";

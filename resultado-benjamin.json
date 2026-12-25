@@ -67,14 +67,14 @@
       "jornada": "Jornada 1",
       "fecha": "14 nov 2026",
       "local": "ARENALES A",
-      "visitante": "E.F. TEJAR",
+      "visitante": "E F TEJAR",
       "golesLocal": 2,
       "golesVisitante": 1
     },
     {
       "jornada": "Jornada 2",
       "fecha": "21 nov 2026",
-      "local": "E.F. TEJAR",
+      "local": "E F TEJAR",
       "visitante": "Descanso",
       "golesLocal": null,
       "golesVisitante": null
@@ -82,7 +82,7 @@
     {
       "jornada": "Jornada 3",
       "fecha": "28 nov 2026",
-      "local": "E.F. TEJAR",
+      "local": "E F TEJAR",
       "visitante": "Salesianos Paseo",
       "golesLocal": 14,
       "golesVisitante": 0
@@ -90,18 +90,171 @@
     {
       "jornada": "Jornada 4",
       "fecha": "12 dic 2026",
-      "local": "FCO. FDEZ. OCHOA A",
-      "visitante": "E.F. TEJAR",
+      "local": "FCO.FDEZ.OCHOA \"A\"",
+      "visitante": "E F TEJAR",
       "golesLocal": 3,
       "golesVisitante": 3
     },
     {
       "jornada": "Jornada 5",
       "fecha": "19 dic 2026",
-      "local": "E.F. TEJAR",
+      "local": "E F TEJAR",
       "visitante": "CLUB DEPORTIVO CUATRO VIENTOS",
       "golesLocal": 4,
       "golesVisitante": 6
     }
-  ]
+  ],
+  "clasificacion": [
+    {
+      "posicion": 1,
+      "equipo": "CLUB DEPORTIVO CUATRO VIENTOS",
+      "puntos": 12,
+      "jugados": 5,
+      "ganados": 4,
+      "empatados": 0,
+      "perdidos": 1,
+      "gf": 18,
+      "gc": 12,
+      "tejar": false
+    },
+    {
+      "posicion": 2,
+      "equipo": "ATLETICO CHIBOI B",
+      "puntos": 12,
+      "jugados": 5,
+      "ganados": 4,
+      "empatados": 0,
+      "perdidos": 1,
+      "gf": 24,
+      "gc": 16,
+      "tejar": false
+    },
+    {
+      "posicion": 3,
+      "equipo": "ARENALES A",
+      "puntos": 10,
+      "jugados": 5,
+      "ganados": 3,
+      "empatados": 1,
+      "perdidos": 1,
+      "gf": 27,
+      "gc": 6,
+      "tejar": false
+    },
+    {
+      "posicion": 4,
+      "equipo": "CDE FC INCLUSIVE MENENDEZ PELAYO A",
+      "puntos": 7,
+      "jugados": 4,
+      "ganados": 3,
+      "empatados": 0,
+      "perdidos": 0,
+      "gf": 27,
+      "gc": 6,
+      "tejar": false
+    },
+    {
+      "posicion": 5,
+      "equipo": "E F TEJAR",
+      "puntos": 4,
+      "jugados": 4,
+      "ganados": 1,
+      "empatados": 1,
+      "perdidos": 2,
+      "gf": 22,
+      "gc": 11,
+      "tejar": true
+    },
+    {
+      "posicion": 6,
+      "equipo": "FCO.FDEZ.OCHOA \"A\"",
+      "puntos": 4,
+      "jugados": 5,
+      "ganados": 1,
+      "empatados": 1,
+      "perdidos": 3,
+      "gf": 12,
+      "gc": 18,
+      "tejar": false
+    },
+    {
+      "posicion": 7,
+      "equipo": "AMIDECU BEN",
+      "puntos": 2,
+      "jugados": 4,
+      "ganados": 1,
+      "empatados": 1,
+      "perdidos": 1,
+      "gf": 9,
+      "gc": 10,
+      "tejar": false
+    },
+    {
+      "posicion": 8,
+      "equipo": "E.M.F.GALLUR / RAYO LATINA B",
+      "puntos": 0,
+      "jugados": 4,
+      "ganados": 0,
+      "empatados": 0,
+      "perdidos": 4,
+      "gf": 3,
+      "gc": 27,
+      "tejar": false
+    },
+    {
+      "posicion": 9,
+      "equipo": "Salesianos Paseo",
+      "puntos": 0,
+      "jugados": 4,
+      "ganados": 0,
+      "empatados": 0,
+      "perdidos": 4,
+      "gf": 3,
+      "gc": 45,
+      "tejar": false
+    }
+  ],
+  "proximos": [
+    {
+      "jornada": "Jornada 6",
+      "fecha": "9 ene 2027",
+      "local": "AMIDECU BEN",
+      "visitante": "E F TEJAR",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "hora": "09:50",
+      "campo": "IDB P. ARGANZUELA MADRID RIO 1 ARGANZUELA"
+    },
+    {
+      "jornada": "Jornada 7",
+      "fecha": "16 ene 2027",
+      "local": "E F TEJAR",
+      "visitante": "E.M.F.GALLUR / RAYO LATINA B",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "hora": "11:30",
+      "campo": "Campo 2 Gallur"
+    },
+    {
+      "jornada": "Jornada 8",
+      "fecha": "23 ene 2027",
+      "local": "CDE FC INCLUSIVE MENENDEZ PELAYO A",
+      "visitante": "E F TEJAR",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "hora": "10:40",
+      "campo": "Fútbol 7 3. Las Cruces"
+    },
+    {
+      "jornada": "Jornada 9",
+      "fecha": "30 ene 2027",
+      "local": "E F TEJAR",
+      "visitante": "ATLETICO CHIBOI B",
+      "golesLocal": null,
+      "golesVisitante": null,
+      "hora": "13:10",
+      "campo": "Fútbol 7 3. Las Cruces"
+    }
+  ],
+  "fuente": "Datos abiertos del Ayuntamiento de Madrid (JDM), actualización semanal"
 }
