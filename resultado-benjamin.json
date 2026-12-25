@@ -6,7 +6,7 @@
   "local": "E.F. TEJAR",
   "visitante": "CLUB DEPORTIVO CUATRO VIENTOS",
   "golesLocal": 4,
-  "golesVisitante": 5,
+  "golesVisitante": 6,
   "periodo": "Resultado final",
   "goles": [
     {
@@ -53,8 +53,13 @@
       "minuto": null,
       "texto": "Gol del Cuatro Vientos",
       "marcador": "4-5"
+    },
+    {
+      "minuto": null,
+      "texto": "Gol del Cuatro Vientos",
+      "marcador": "4-6"
     }
   ],
   "nota": "Goleadores no registrados; progresión del marcador según Jorge. Esta página se actualiza sola cada 30 segundos durante el partido.",
-  "actualizado": "24 dic 2026, 20:13"
+  "actualizado": "25 dic 2026, 01:22"
 }
