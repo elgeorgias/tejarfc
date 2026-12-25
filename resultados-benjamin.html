@@ -35,6 +35,10 @@
         <p class="live-updated" id="actualizado"></p>
       </section>
 
+      <section class="live-card" style="margin-top:12px" aria-labelledby="hist-title">
+        <h2 id="hist-title" style="margin:0 0 4px;font-size:18px">Resultados anteriores</h2>
+        <ol class="live-events" id="historial"></ol>
+      </section>
       <footer class="page-footer">E.F. Tejar · Somontes</footer>
     </main>
     <script>
@@ -68,6 +72,15 @@
           li.textContent = "Todavía no hay goles registrados.";
           lista.appendChild(li);
         }
+        const hist = $("historial");
+        hist.innerHTML = "";
+        (d.historial || []).forEach((m) => {
+          const li = document.createElement("li");
+          const j = document.createElement("span"); j.className = "live-minute"; j.textContent = (m.jornada || "").replace("Jornada ", "J");
+          const t = document.createElement("span"); t.textContent = m.local + " — " + m.visitante + (m.fecha ? " · " + m.fecha : "");
+          const s = document.createElement("strong"); s.textContent = (m.golesLocal ?? "–") + "-" + (m.golesVisitante ?? "–");
+          li.append(j, t, s); hist.appendChild(li);
+        });
         if (d.nota) $("nota").textContent = d.nota;
         $("actualizado").textContent = d.actualizado ? "Última actualización: " + d.actualizado : "";
       }

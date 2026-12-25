@@ -61,5 +61,47 @@
     }
   ],
   "nota": "Goleadores no registrados; progresión del marcador según Jorge. Esta página se actualiza sola cada 30 segundos durante el partido.",
-  "actualizado": "25 dic 2026, 01:22"
+  "actualizado": "25 dic 2026, 01:22",
+  "historial": [
+    {
+      "jornada": "Jornada 1",
+      "fecha": "14 nov 2026",
+      "local": "ARENALES A",
+      "visitante": "E.F. TEJAR",
+      "golesLocal": 2,
+      "golesVisitante": 1
+    },
+    {
+      "jornada": "Jornada 2",
+      "fecha": "21 nov 2026",
+      "local": "E.F. TEJAR",
+      "visitante": "Descanso",
+      "golesLocal": null,
+      "golesVisitante": null
+    },
+    {
+      "jornada": "Jornada 3",
+      "fecha": "28 nov 2026",
+      "local": "E.F. TEJAR",
+      "visitante": "Salesianos Paseo",
+      "golesLocal": 14,
+      "golesVisitante": 0
+    },
+    {
+      "jornada": "Jornada 4",
+      "fecha": "12 dic 2026",
+      "local": "FCO. FDEZ. OCHOA A",
+      "visitante": "E.F. TEJAR",
+      "golesLocal": 3,
+      "golesVisitante": 3
+    },
+    {
+      "jornada": "Jornada 5",
+      "fecha": "19 dic 2026",
+      "local": "E.F. TEJAR",
+      "visitante": "CLUB DEPORTIVO CUATRO VIENTOS",
+      "golesLocal": 4,
+      "golesVisitante": 6
+    }
+  ]
 }
