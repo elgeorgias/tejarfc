@@ -89,6 +89,12 @@
           const j = document.createElement("span"); j.className = "live-minute"; j.textContent = (m.jornada || "").replace("Jornada ", "J");
           const t = document.createElement("span"); t.textContent = m.local + " — " + m.visitante + (m.fecha ? " · " + m.fecha : "");
           const s = document.createElement("strong"); s.textContent = (m.golesLocal ?? "–") + "-" + (m.golesVisitante ?? "–");
+          if (m.golesLocal != null && m.golesVisitante != null) {
+            const tejarLocal = /TEJAR/.test(m.local || "");
+            const gf = tejarLocal ? m.golesLocal : m.golesVisitante;
+            const gc = tejarLocal ? m.golesVisitante : m.golesLocal;
+            s.style.color = gf > gc ? "#1e7d32" : gf === gc ? "#9a7b00" : "#c62828";
+          }
           li.append(j, t, s); hist.appendChild(li);
         });
         const clas = $("clasificacion"); clas.innerHTML = "";
