@@ -20,7 +20,7 @@
 
       <section class="live-card" aria-labelledby="live-title">
         <div class="live-heading">
-          <h2 id="live-title">En directo</h2>
+          <h2 id="live-title">Siguiente partido</h2>
           <span class="live-status" id="estado">Cargando…</span>
         </div>
         <p class="live-meta" id="meta"></p>
@@ -41,7 +41,8 @@
       </section>
       <section class="live-card" style="margin-top:12px" aria-labelledby="clas-title">
         <h2 id="clas-title" style="margin:0 0 4px;font-size:18px">Clasificación · Benjamín Latina G1</h2>
-        <ol class="live-events" id="clasificacion"></ol>
+        <div style="overflow-x:auto"><table id="clasificacion" style="width:100%;border-collapse:collapse;font-size:14px"></table></div>
+        <p class="live-note"><strong>PJ</strong> partidos jugados · <strong>G</strong> ganados · <strong>E</strong> empatados · <strong>P</strong> perdidos · <strong>GF</strong> goles a favor · <strong>GC</strong> goles en contra · <strong>DG</strong> diferencia de goles (GF − GC) · <strong>Pts</strong> puntos (3 por victoria, 1 por empate).</p>
         <p class="live-note" id="fuente"></p>
       </section>
       <section class="live-card" style="margin-top:12px" aria-labelledby="prox-title">
@@ -91,13 +92,23 @@
           li.append(j, t, s); hist.appendChild(li);
         });
         const clas = $("clasificacion"); clas.innerHTML = "";
+        const cab = document.createElement("tr");
+        ["Pos","Equipo","PJ","G","E","P","GF","GC","DG","Pts"].forEach((c,i) => {
+          const th = document.createElement("th"); th.textContent = c;
+          th.style.cssText = "padding:6px 4px;border-bottom:2px solid #ddd;text-align:" + (i===1 ? "left" : "center") + ";color:#666;font-size:12px";
+          cab.appendChild(th);
+        });
+        clas.appendChild(cab);
         (d.clasificacion || []).forEach((t) => {
-          const li = document.createElement("li");
-          if (t.tejar) li.style.fontWeight = "700";
-          const p = document.createElement("span"); p.className = "live-minute"; p.textContent = t.posicion + "º";
-          const n = document.createElement("span"); n.textContent = t.equipo + " · " + t.jugados + " PJ · " + t.gf + "-" + t.gc;
-          const pts = document.createElement("strong"); pts.textContent = t.puntos + " pts";
-          li.append(p, n, pts); clas.appendChild(li);
+          const tr = document.createElement("tr");
+          if (t.tejar) tr.style.cssText = "font-weight:700;background:#fdf0ec";
+          [t.posicion+"º", t.equipo, t.jugados, t.ganados, t.empatados, t.perdidos, t.gf, t.gc,
+           (t.gf-t.gc>0?"+":"")+(t.gf-t.gc), t.puntos].forEach((v,i) => {
+            const td = document.createElement("td"); td.textContent = v;
+            td.style.cssText = "padding:6px 4px;border-bottom:1px solid #eee;text-align:" + (i===1 ? "left" : "center");
+            tr.appendChild(td);
+          });
+          clas.appendChild(tr);
         });
         if (d.fuente) $("fuente").textContent = d.fuente;
         const prox = $("proximos"); prox.innerHTML = "";

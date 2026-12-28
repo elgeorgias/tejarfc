@@ -1,67 +1,16 @@
 {
-  "estado": "Final",
-  "jornada": "Jornada 5",
-  "fecha": "19 dic 2026 · 09:50",
-  "campo": "Campo 1 Gallur",
-  "local": "E.F. TEJAR",
-  "visitante": "CLUB DEPORTIVO CUATRO VIENTOS",
-  "golesLocal": 4,
-  "golesVisitante": 6,
-  "periodo": "Resultado final",
-  "goles": [
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "0-1"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del E.F. Tejar",
-      "marcador": "1-1"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "1-2"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del E.F. Tejar",
-      "marcador": "2-2"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "2-3"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del E.F. Tejar",
-      "marcador": "3-3"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "3-4"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del E.F. Tejar",
-      "marcador": "4-4"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "4-5"
-    },
-    {
-      "minuto": null,
-      "texto": "Gol del Cuatro Vientos",
-      "marcador": "4-6"
-    }
-  ],
-  "nota": "Goleadores no registrados; progresión del marcador según Jorge. Esta página se actualiza sola cada 30 segundos durante el partido.",
-  "actualizado": "25 dic 2026, 01:22",
+  "estado": "Pendiente",
+  "jornada": "Jornada 6",
+  "fecha": "9 ene 2027 · 09:50",
+  "campo": "IDB P. Arganzuela Madrid Río 1",
+  "local": "AMIDECU BEN",
+  "visitante": "E.F. TEJAR",
+  "golesLocal": 0,
+  "golesVisitante": 0,
+  "periodo": "Pendiente de empezar",
+  "goles": [],
+  "nota": "El partido anterior (J5: E.F. Tejar 4-6 Cuatro Vientos) queda en Resultados anteriores. Esta página se actualiza sola cada 30 segundos durante el partido.",
+  "actualizado": "28 dic 2026, 18:31",
   "historial": [
     {
       "jornada": "Jornada 1",
