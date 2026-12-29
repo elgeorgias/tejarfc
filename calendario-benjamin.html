@@ -238,5 +238,41 @@
 
       <footer class="page-footer">E.F. Tejar · Somontes</footer>
     </main>
+
+    <script>
+      (function () {
+        var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+        var lista = document.querySelector(".fixtures");
+        if (!lista) return;
+        var pasados = [], proximos = [];
+        Array.prototype.slice.call(lista.children).forEach(function (li) {
+          var t = li.querySelector("time[datetime]");
+          var fecha = t ? new Date(t.getAttribute("datetime") + "T23:59:59") : null;
+          (fecha && fecha < hoy ? pasados : proximos).push(li);
+        });
+        lista.innerHTML = "";
+        proximos.forEach(function (li) { lista.appendChild(li); });
+        if (!proximos.length) {
+          var vacio = document.createElement("li");
+          vacio.className = "fixture rest";
+          vacio.innerHTML = "<div class=\"fixture-details\"><div class=\"fixture-teams\"><strong>Sin próximas jornadas</strong></div></div>";
+          lista.appendChild(vacio);
+        }
+        if (pasados.length) {
+          var seccion = document.createElement("section");
+          seccion.className = "schedule";
+          seccion.style.marginTop = "24px";
+          var titulo = document.createElement("h2");
+          titulo.textContent = "Partidos anteriores";
+          seccion.appendChild(titulo);
+          var ol = document.createElement("ol");
+          ol.className = "fixtures";
+          pasados.reverse().forEach(function (li) { ol.appendChild(li); });
+          seccion.appendChild(ol);
+          var nota = document.querySelector(".schedule-note");
+          nota.parentNode.insertBefore(seccion, nota);
+        }
+      })();
+    </script>
   </body>
 </html>
