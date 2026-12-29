@@ -126,7 +126,7 @@
           li.append(j, t, f); prox.appendChild(li);
         });
         if (d.nota) $("nota").textContent = d.nota;
-        $("actualizado").textContent = d.actualizado ? "Última actualización: " + d.actualizado : "";
+        $("actualizado").textContent = (d.estado === "En juego" && d.actualizado) ? "Última actualización: " + d.actualizado : "";
       }
       async function cargar() {
         try {
