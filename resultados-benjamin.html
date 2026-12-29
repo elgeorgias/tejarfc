@@ -84,7 +84,20 @@
         }
         const hist = $("historial");
         hist.innerHTML = "";
-        (d.historial || []).forEach((m) => {
+        const jugados = (d.historial || []).filter((m) => m.golesLocal != null && m.golesVisitante != null);
+        const racha = $("racha"); racha.innerHTML = "";
+        const etiqueta = document.createElement("span"); etiqueta.textContent = "Racha:";
+        etiqueta.style.cssText = "color:#666;font-size:13px;margin-right:2px"; racha.appendChild(etiqueta);
+        jugados.slice(-5).forEach((m) => {
+          const tl = /TEJAR/.test(m.local || "");
+          const gf = tl ? m.golesLocal : m.golesVisitante, gc = tl ? m.golesVisitante : m.golesLocal;
+          const c = document.createElement("span");
+          c.textContent = gf > gc ? "V" : gf === gc ? "E" : "P";
+          c.title = m.local + " " + m.golesLocal + "-" + m.golesVisitante + " " + m.visitante;
+          c.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:700;font-size:13px;background:" + (gf > gc ? "#2e9e4f" : gf === gc ? "#8a8d91" : "#d32f2f");
+          racha.appendChild(c);
+        });
+        [...(d.historial || [])].reverse().forEach((m) => {
           const li = document.createElement("li");
           const j = document.createElement("span"); j.className = "live-minute"; j.textContent = (m.jornada || "").replace("Jornada ", "J");
           const t = document.createElement("span"); t.textContent = m.local + " — " + m.visitante + (m.fecha ? " · " + m.fecha : "");
